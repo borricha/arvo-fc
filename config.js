@@ -7,6 +7,7 @@ window.FC_CONFIG = {
   team: { name: 'ARVO FC', title: 'ARVO FC 매니저', kit: '' },
   logo: 'logo.png',              // 머리글·탭 아이콘·홈 화면 아이콘
   extra: true,                   // 등번호 · 공격포인트 기록 사용
+  since: '2026-12-13',           // 이 날짜 전 경기는 출석표·출석률·기록 점검에서 뺌 (사이트 데이터 탭에서 바꿀 수 있음)
   theme: {
     light: { head: '#4a8dc8', accent: '#2b74b8' },
     dark: { head: '#1e4f7b', accent: '#3a87cf' }
