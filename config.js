@@ -10,6 +10,14 @@ window.FC_CONFIG = {
   staff: ['김용준', '김동섭', '이경민'],   // 구분 '운영진' 기본값 (사이트 선수 수정에서 바꾸면 그쪽이 우선)
   duties: true,                  // 스쿼드 메이커에 물 담당 · 쿼터별 촬영/레프리 칸
   since: '2026-12-13',           // 이 날짜 전 경기는 출석표·출석률·기록 점검에서 뺌 (사이트 데이터 탭에서 바꿀 수 있음)
+  // 영상 탭: 채널 영상 제목 'YYYYMMDD 구장 1Q'의 날짜·구장이 경기 기록과 맞으면 그 경기에 붙임
+  //   예전 영상은 videos.json, 새 영상은 영상 탭의 '새 영상 확인' 버튼이 시트 '영상' 탭에 더함
+  youtube: {
+    channelId: 'UCvEGqI2lj6TGLcyIFcg-tyw',
+    channel: 'https://www.youtube.com/@arvoroi_fc',
+    alias: { '가디': '서울디지털' },      // 영상 제목 구장 줄임말 → 경기 기록 구장 이름 (글자 순서로 안 맞는 것만)
+    exclude: ['로이fc', '관악fc']           // 제목에 이 팀 이름이 있으면 다른 팀 영상으로 보고 뺌
+  },
   theme: {
     light: { head: '#4a8dc8', accent: '#2b74b8' },
     dark: { head: '#1e4f7b', accent: '#3a87cf' }
