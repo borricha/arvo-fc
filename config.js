@@ -28,7 +28,9 @@ window.FC_CONFIG = {
     exclude: ['로이fc', '관악fc']           // 제목에 이 팀 이름이 있으면 다른 팀 영상으로 보고 뺌
   },
   theme: {
-    light: { head: '#4a8dc8', accent: '#2b74b8' },
-    dark: { head: '#1e4f7b', accent: '#3a87cf' }
-  }
+    light: { head: '#4a8dc8', accent: '#2b74b8', bar: '#0f3a6b' },
+    dark: { head: '#1e4f7b', accent: '#3a87cf', bar: '#0b2340' }
+  },
+  // 첫 화면에 예정 경기 목록과 일정 추가 버튼
+  schedule: true
 };
