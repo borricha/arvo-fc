@@ -4,7 +4,7 @@
 window.FC_CONFIG = {
   api: 'https://script.google.com/macros/s/AKfycbzJFUUWpigUdWIfokIG0C5PSdi6g1PYpP1FQPkBueUQrZFRQFuHrX37BqO1BxPJDLMG/exec',
   id: 'arvo-fc',                 // 같은 github.io 주소의 다른 팀 사이트와 브라우저 저장 공간을 나누는 이름
-  team: { name: 'ARVO FC', title: 'ARVO FC 매니저', kit: '' },
+  team: { name: 'ARVO FC', title: 'ARVO FC 매니저', kit: '파란색' },   // kit: 우리 유니폼 기본색 (공지 멘트에서 처음 골라져 있는 색)
   logo: 'logo.png',              // 머리글·탭 아이콘·홈 화면 아이콘
   extra: true,                   // 등번호 · 공격포인트 기록 사용
   staff: ['김용준', '김동섭', '이경민'],   // 구분 '운영진' 기본값 (사이트 선수 수정에서 바꾸면 그쪽이 우선)
