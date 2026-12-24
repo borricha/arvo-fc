@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.querySelector("meta[name=viewport]").content+=", maximum-scale=1"</script>
 
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -44,7 +45,7 @@ a.btn{text-decoration:none;color:inherit}.btn:hover{border-color:var(--ink)}.btn
 @media (pointer:coarse){input,select,textarea{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="config.js?v=2e68013e25"></script>
+<script src="config.js?v=188c9458a6"></script>
 <script>(function(){var C=window.FC_CONFIG||{},id=C.id||'fc-korea';try{var t=localStorage.getItem(id+'-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 var th=C.theme;if(!th)return;var v=function(o){o=o||{};return(o.accent?'--red:'+o.accent+';':'')+(o.head?'--head:'+o.head+';':'')+(o.pitch?'--pitch:'+o.pitch+';':'')+(o.bar?'--bar:'+o.bar+';':'')};
 document.write('<style id="teamTheme">:root{'+v(th.light)+'}:root[data-theme=dark]{'+v(th.dark)+'}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){'+v(th.dark)+'}}</style>')})()</script>
@@ -151,7 +152,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card)}
 .mini{position:relative;aspect-ratio:1/1.02;background:var(--pitch);border-radius:8px;overflow:hidden}
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
 .mini span{position:absolute;transform:translate(-50%,-50%);background:var(--chip);color:#15171a;border-radius:4px;font-size:10.5px;font-weight:700;padding:1px 3px;line-height:1.2;text-align:center;white-space:nowrap;max-width:26%;overflow:hidden;text-overflow:ellipsis}
-.prevbox .minis{margin-top:8px}.prevbox select{width:auto;max-width:100%;min-height:36px;padding:4px 8px;font-size:13px;margin-top:8px}
 @media(max-width:760px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini span i{font-style:normal}.mini span .sn{display:none}
 @media(max-width:600px){.mini span .fn{display:none}.mini span .sn{display:inline}.mini span{font-size:10px;line-height:1.1;padding:1px 2px}}
@@ -278,7 +278,7 @@ details.box{background:var(--card);border-radius:12px;padding:12px 16px;margin-t
 .pbtn em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--w);border-radius:4px;padding:0 4px;margin-left:4px}.pbtn em.s{background:var(--d)}
 .pkp{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:8px}.pkp div{background:var(--card);border-radius:10px;padding:8px 4px;text-align:center}.pkp b{display:block;font-size:20px;font-variant-numeric:tabular-nums;line-height:1.2}.pkp span{font-size:11px;color:var(--mute)}
 .prev img{width:100%;border-radius:8px;border:1px solid var(--line)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:calc(100vw - 40px);word-break:keep-all;text-align:center}
 .toast.on{opacity:1}
 .parse{background:var(--card);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px}
 @media(max-width:600px){.ov{align-items:flex-end;padding:0}.sheet{border-radius:16px 16px 0 0;max-height:92vh}}
@@ -311,25 +311,35 @@ tr.mo td{background:var(--card);font-weight:700;padding-block:7px;text-align:sta
 .sch1 .sc,.fields[hidden],details.box[hidden],.row[hidden]{display:none}
 
 :root{--weak:#f1f3f5;--weak2:#e7eaee;--raise:#fff}:root[data-theme=dark]{--weak:#22272d;--weak2:#2c3239;--raise:#343b43}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--weak:#22272d;--weak2:#2c3239;--raise:#343b43}}
-.btn{min-height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--weak);color:var(--ink);font-size:14.5px;font-weight:600;letter-spacing:-.01em;gap:5px;transition:transform .12s,background-color .12s}
+.btn{min-height:36px;padding:0 13px;border:0;border-radius:10px;background:var(--weak);color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em;gap:5px;transition:transform .12s,background-color .12s}
 .btn:hover{background:var(--weak2)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.4;transform:none}
 .btn.sm{min-height:32px;padding:0 11px;border-radius:8px;font-size:13px}.btn.pri,a.btn.pri{background:var(--red);color:#fff}.btn.pri:hover{filter:brightness(1.06)}.btn.ghost{background:none;color:var(--mute)}
 .btn svg.pl{width:14px;height:14px;flex:none;margin-inline-start:-2px}.card .btn:not(.pri):not(.ghost),.detail .btn:not(.pri):not(.ghost),.sheet details .btn:not(.pri),.alert .btn{background:var(--raise)}
 select.addb{appearance:none;-webkit-appearance:none;width:auto;min-height:38px;border:0;border-radius:10px;padding:0 32px 0 14px;font-size:14.5px;font-weight:600;color:var(--ink);background:var(--weak) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23818a94' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
 /* ---- 폰: 화면에 딱 맞게 ---- */
 .att{table-layout:fixed}.att th{white-space:nowrap}.att td:first-child{overflow:hidden;text-overflow:ellipsis}.att th:first-child,.att td:first-child{padding-right:4px}
-table.pl td{white-space:nowrap}table.pl td.pos{white-space:normal}td.name,td.type,td.pos{white-space:nowrap}
+td.name,td.type,td.pos{white-space:nowrap}
 .hsb{height:3px;border-radius:3px;background:var(--line);position:relative;margin:12px 0 2px}.hsb i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--mute)}.hsb[hidden]{display:none}
 .hs{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:var(--nw);scrollbar-width:none;overscroll-behavior-x:contain}.hs::-webkit-scrollbar{display:none}.hs .sn{position:absolute;top:0;width:1px;height:1px;scroll-snap-align:start}
 .hs table{table-layout:fixed;border-collapse:separate;border-spacing:0}
+/* 선수 표: 칸은 촘촘하게 두고, 더 있는 쪽 끝을 서서히 흐리게 */
+.hs.fr{scroll-snap-type:none}.hs.fr table{table-layout:auto;width:auto;min-width:100%}.hs.fr :is(td,th){white-space:nowrap;padding-inline:5px}.hs.fr :is(td,th):is(.type){padding-inline-start:7px}
+.hs.fr.tight :is(td,th){padding-inline:2.5px;font-size:11.5px}
+.hs.fr.mr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 72px),rgba(0,0,0,.12))}
 .hs :is(td,th):is(.fx,.rx){position:sticky;background:var(--bg);z-index:1}
 .att :is(td,th):nth-last-child(2){position:sticky;right:var(--r2);background:var(--bg);z-index:1}.att :is(td,th):last-child{position:sticky;right:0;background:var(--bg);z-index:1}
-.pl :is(td,th):is(.numS,.name){position:sticky;left:0;background:var(--bg);z-index:1}.pl :is(td,th).name{left:var(--n1)}
+.pl :is(td,th):is(.numS,.name){position:sticky;left:0;background:var(--bg);z-index:1}.pl :is(td,th).name{left:var(--n1,0px)}
 .hs.ml :is(.att :is(td,th):first-child,.pl .name){box-shadow:7px 0 7px -7px rgba(20,28,40,.28)}.hs.mr .att :is(td,th):nth-last-child(2){box-shadow:-7px 0 7px -7px rgba(20,28,40,.28)}
 @media(prefers-reduced-motion:no-preference){.hs.nud :is(td,th):not(.name,.numS){animation:nud 1.1s .5s ease-in-out}.hs.nud2 :is(td,th):not(:first-child,:last-child,:nth-last-child(2)){animation:nud2 1.1s .5s ease-in-out}}@keyframes nud{45%{transform:translateX(-30px)}}@keyframes nud2{45%{transform:translateX(30px)}}
 .sqi{margin:8px 0 0;font-size:13.5px;color:var(--mute)}.sqi b{color:var(--ink)}
-.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:12px}.q4b{cursor:pointer;border-radius:10px;min-width:0}.q4b:active{opacity:.8}.q4b .mini{aspect-ratio:1/.88}.q4b p{margin:3px 2px 0;font-size:11px;line-height:1.35;color:var(--mute)}
-.qbar{margin-top:20px}.qbar .qseg{display:flex}.qbar .qseg button{flex:1}.qbar+.sqgrid,.qbar+.q4{margin-top:12px}
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;margin-top:10px}.q4b{cursor:pointer;border-radius:10px;min-width:0}.q4b:active{opacity:.8}.q4b .mini{aspect-ratio:1/.8}.q4b p{margin:3px 2px 0;font-size:11px;line-height:1.35;color:var(--mute)}
+.qbar{display:flex;gap:8px;margin-top:10px}.qbar .qseg{display:flex;flex:1}.qbar .qseg button{flex:1;padding:0 4px;min-height:28px;font-size:13px}.qbar+.sqgrid,.qbar+.q4{margin-top:10px}.wbtn{flex:none;border:0;border-radius:10px;background:var(--warnbg);color:var(--warn);font-weight:700;font-size:12.5px;padding:0 11px;cursor:pointer}.wul{margin:0;padding-left:18px;line-height:1.6;font-size:14px}
+.sqa{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:var(--mute)}.sqa b{color:var(--ink);margin-right:4px}
+/* 스쿼드 운영진 화면: 입력 칸과 버튼을 작게 해서 스쿼드가 빨리 보이게 */
+.phx{display:none}.sqs .sqf{margin-top:12px;gap:8px}.sqs .sqf label{font-size:11.5px;gap:3px}.sqs .sqf :is(input,select){font-size:13.5px;min-height:34px;padding:4px 9px;border-radius:8px}.sqs .sqf select{padding-inline-end:24px;background-position:right 8px center;background-size:11px;text-overflow:ellipsis}
+.sqs .btn{min-height:34px;padding:0 12px;font-size:13px;border-radius:9px}.sqs .tools{margin-top:12px}.sqs .qopt{margin:12px 0 0;font-size:12.5px}.sqs .qopt .segs2 button{min-height:28px;font-size:12.5px}.sqs .qsw{font-size:12.5px}
+.sqs .pp{padding:2px 5px 2px 11px;font-size:13px}.sqs .pp .pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sqs .pp>button:not(.pname):not(.ppos){width:26px;height:28px}
+.atb{margin-top:14px}.ath{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px}.ath .sps{flex:1}.sqs select.addb{min-height:32px;font-size:12.5px;padding:0 26px 0 11px;border-radius:9px;background-position:right 9px center;background-size:11px}.nmrc input{width:120px;min-height:32px;font-size:13px;padding:3px 9px}.nmrc .btn{min-height:32px}
 .sqh .qseg button{padding:0 10px}
 @media(max-width:600px){.sqv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plist2{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.plist2 .pcard{min-width:0;max-width:none}}
 @media(max-width:400px){.tabs a{padding:0 8px}}
@@ -343,16 +353,20 @@ html.pv{scrollbar-width:none}html.pv::-webkit-scrollbar{display:none}html.pv :is
 /* ---- 정렬 맞춤 ---- */
 /* 선택 칸: 브라우저마다 다른 기본 모양 대신 입력 칸과 글자 시작 위치를 맞춤 */
 select{appearance:none;-webkit-appearance:none;padding-inline-end:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23818a94' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:12px}
-.duty select,.bh select,.tph select,.prevbox select{padding-inline-end:26px;background-position:right 8px center}
+.duty select,.bh select,.tph select{padding-inline-end:26px;background-position:right 8px center}
 .ro :is(input,select,textarea):disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink);cursor:default}.ro select:disabled{background-image:none!important}.ro :is(input,textarea):disabled::placeholder{color:transparent;-webkit-text-fill-color:transparent}
 .row.sp>a.btn.ghost{padding-inline:0}
 .qt th.q{text-align:center}.qt td:first-child{white-space:nowrap}
 .tvsw+.tvsw{margin-top:-6px}.rtab td:nth-child(2){width:7.5em}
 .pkp{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
 @media(max-width:600px){
- .atl{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.pp{justify-content:space-between}.pp.m,.pp:has(.rq){grid-column:span 2}.pp:has(.rq) .rq:last-of-type,.pp.m>.ppos{margin-inline-end:auto}
- .sqt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.sqt>.btn{padding-inline:4px}.sqt>.btn:nth-child(n+5){grid-column:span 2}.sqt>.btn:last-child:nth-child(odd){grid-column:1/-1}
- .row.fill{gap:10px}.tac .tools>.btn,.row.fill>.btn{flex:1 1 auto}.row.fill>select{flex:1 1 0;min-width:0}.row.fill>.nmrc{flex:1 1 100%}.nmrc input{flex:1;min-width:0}
+ .pcx{display:none}.phx{display:inline}.sqs,.sqg{padding-top:14px}.sqs h2{font-size:22px}
+ .sqs .sqf{grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:8px}.sqs .sqf label{grid-column:span 4;font-size:10.5px;gap:2px}.sqs .sqf label:nth-child(1){grid-column:span 5}.sqs .sqf label:nth-child(2){grid-column:span 3}.sqs .sqf.f7 label:nth-child(n+4){grid-column:span 3}.sqs .sqf :is(input,select){font-size:13px;min-height:32px;padding:3px 8px}.sqs .sqf select{padding-inline-end:20px;background-position:right 6px center}.sqs .sqf input[type=date]::-webkit-calendar-picker-indicator{margin-inline-start:0}
+ .sqs .atb{margin-top:10px}.sqs .ath{font-size:13px;flex-wrap:nowrap;gap:6px}.sqs select.addb{min-height:28px;font-size:12px;padding:0 22px 0 9px;background-position:right 7px center;border-radius:8px}
+ .sqs .atl{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:5px;margin-top:6px}.sqs .pp{justify-content:space-between;gap:1px;padding:0 1px 0 9px;font-size:12.5px;min-height:28px}.sqs .pp .pname{font-size:12.5px}.sqs .pp>button:not(.pname):not(.ppos){width:21px;height:26px;font-size:13px}.sqs .pp:is(.m,.w),.sqs .pp:has(.rq){grid-column:span 2}.sqs .pp:has(.rq) .rq:last-of-type,.sqs .pp.m>.ppos{margin-inline-end:auto}
+ .sqs .qopt{margin-top:9px;gap:6px 10px;flex-wrap:nowrap;font-size:12px;white-space:nowrap}.sqs .qopt .segs2 button{min-height:24px;font-size:12px;padding:0 10px}.sqs .qsw{font-size:12px;gap:5px;margin-inline-start:auto}.sqs .qsw input{width:17px;min-height:17px;height:17px}
+ .sqs .sqt{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.sqs .sqt>.btn{flex:1 1 auto;min-height:32px;padding:0 6px;font-size:12.5px}.sqs .sqt>.btn:nth-child(-n+4){flex:1 1 calc(25% - 6px)}
+ .tac .tools>.btn,.row.fill>.btn{flex:1 1 auto}.row.fill{gap:10px}
  .stack td:has(>.ckit)::before{padding-top:9px}
  .pkp:has(>:last-child:nth-child(6)){grid-template-columns:repeat(3,1fr)}.pkp:has(>:last-child:nth-child(5)){grid-template-columns:repeat(5,1fr)}
 }
@@ -775,7 +789,7 @@ let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads
  * 브라우저(특히 카톡 안 브라우저)가 예전 화면을 들고 있으면 새로고침해도 업데이트가 안 보임.
  * version.txt는 항상 서버에서 새로 받아 지금 화면의 버전과 비교하고, 다르면 주소에 ?v=새버전을 붙여 새로 받음.
  * VER·version.txt는 올릴 때 stamp.py가 채움. */
-const VER='2e68013e25';let VERNEW='',verAt=0;
+const VER='188c9458a6';let VERNEW='',verAt=0;
 const verQ=()=>new URLSearchParams(location.search).get('v')||'';
 function goVer(v){const u=new URL(location.href);u.searchParams.set('v',v);if(verQ()===v)u.searchParams.set('t',Date.now());location.replace(u.href)}
 // 막 열린 참이면 바로 넘어가도 됨. 다만 저장 중이거나 이미 뭔가 입력하고 있으면 띠로만 알림
@@ -1050,12 +1064,12 @@ function vAtt(){
 /* ---------- 폰 화면: 옆으로 밀리는 표 대신 화면에 딱 맞게 나눠 보여 주기 ---------- */
 const PH=matchMedia('(max-width:600px)');PH.addEventListener('change',()=>render());
 const bandW=()=>{const w=document.documentElement.clientWidth;return Math.min(w,1240)-2*Math.max(w*.04,16)};
-let sqQ=null; // 스쿼드: 크게 보는 쿼터 (null이면 4쿼터 한눈에)
+let sqQ=null; // 스쿼드: 크게 보는 쿼터 (null이면 4쿼터 전체)
 /* 옆으로 미는 표(.hs): 이름 칸은 고정되고, 손을 떼면 칸 경계(.sn 위치)에 맞춰 서서 반쯤 잘린 칸이 안 보임.
  * 더 있다는 표시는 표 위의 얇은 막대로 하고, 한 번도 안 밀어 본 사람에게만 표가 살짝 움직였다 돌아옴 */
 const hsPos={},HSK=ID+'-swiped';let bandNow=0;
 const snaps=a=>a.map(x=>`<i class="sn" style="left:${x}px"></i>`).join('');
-function hsFit(){document.querySelectorAll('.hs').forEach(h=>{const k=h.dataset.k,max=h.scrollWidth-h.clientWidth,bar=h.previousElementSibling,th=bar&&bar.firstElementChild;
+function hsFit(){document.querySelectorAll('.hs').forEach(h=>{const n1=h.querySelector('th.numS');if(n1)h.style.setProperty('--n1',n1.offsetWidth+'px');h.classList.remove('tight');if(h.classList.contains('fr')&&h.scrollWidth-h.clientWidth>1&&h.scrollWidth-h.clientWidth<=60){h.classList.add('tight');if(h.scrollWidth-h.clientWidth>1)h.classList.remove('tight')}const k=h.dataset.k,max=h.scrollWidth-h.clientWidth,bar=h.previousElementSibling,th=bar&&bar.firstElementChild;
  if(max<2){bar.hidden=true;return}
  const upd=()=>{const x=h.scrollLeft,m=h.scrollWidth-h.clientWidth;th.style.width=h.clientWidth/h.scrollWidth*100+'%';th.style.left=x/h.scrollWidth*100+'%';h.classList.toggle('ml',x>2);h.classList.toggle('mr',x<m-2)};
  h.scrollLeft=hsPos[k]??(h.dataset.end?max:0);upd();
@@ -1071,13 +1085,11 @@ document.addEventListener('touchend',e=>{if(!sw0)return;const t=e.changedTouches
 
 /* ---------- 미니 스쿼드 ---------- */
 const PITCH_SVG='<svg viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".5"><rect x="2" y="2" width="96" height="86" rx="1"/><path d="M36 2a14 12 0 0 0 28 0"/><rect x="24" y="70" width="52" height="18"/><rect x="38" y="81" width="24" height="7"/></g></svg>';
-// 폰 미니 보드용: 성 뺀 이름 (같은 이름이 둘 이상이면 성 포함)
-function shortName(){const c={},g=n=>n.length>=3?n.slice(1):n;S.players.forEach(p=>{const k=g(p.name);c[k]=(c[k]||0)+1});return n=>c[g(n)]>1?n:g(n)}
-function miniBoard(Qr,qi){const F=FORM[Qr.f]||FORM['4231'],sn=shortName();const txt=Qr.s.map((x,i)=>x.length?F.slots[i][0]+' '+x.join('/'):'').filter(Boolean).join(', ');
+// 성 뺀 이름. 같이 나오는 사람(who) 중에 이름이 같은 사람이 둘 이상일 때만 성을 붙임
+function shortName(who){const c={},g=n=>n.length>=3?n.slice(1):n;new Set(who).forEach(n=>{const k=g(n);c[k]=(c[k]||0)+1});return n=>c[g(n)]>1?n:g(n)}
+function miniBoard(Qr,qi,all,nm0){const F=FORM[Qr.f]||FORM['4231'],sn=nm0||shortName(all.flatMap(q=>q.s.flat()));const txt=Qr.s.map((x,i)=>x.length?F.slots[i][0]+' '+x.join('/'):'').filter(Boolean).join(', ');
  return `<figure class="minif"><figcaption><b>${qi+1}Q</b><span>${F.name}</span></figcaption><div class="mini" role="img" aria-label="${qi+1}쿼터 ${F.name}: ${esc(txt)}">${PITCH_SVG}${F.slots.map(([k,x,y],i)=>{const nm=Qr.s[i]||[];return nm.length?`<span style="left:${x}%;top:${y}%">${nm.map(n=>`<i class="fn">${esc(n)}</i><i class="sn">${esc(sn(n))}</i>`).join('<br>')}</span>`:''}).join('')}</div></figure>`}
 const qTotals=lu=>Object.entries(qOf(lu)).sort((a,b)=>sum(b[1])-sum(a[1])||a[0].localeCompare(b[0])).map(([n,a])=>`${n} ${fq(sum(a))}`).join(', ');
-let prevOpen=lsGet(ID+'-prevopen')!=='0',prevPick='';
-document.addEventListener('toggle',e=>{if(e.target.id==='prevbox'){prevOpen=e.target.open;lsSet(ID+'-prevopen',prevOpen?'1':'0')}},true);
 
 /* ---------- 스쿼드 ---------- */
 function recentForms(){let r=(S.draft.recentForms||[]).filter(k=>FORM[k]);if(!r.length)sortedM().reverse().forEach(m=>(m.lineup||[]).forEach(Qr=>{if(!r.includes(Qr.f))r.push(Qr.f)}));return r.slice(0,5)}
@@ -1097,13 +1109,9 @@ function vSquad(){
   <div class="pitch"><svg viewBox="0 0 100 90" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".5"><rect x="2" y="2" width="96" height="86" rx="1"/><path d="M36 2a14 12 0 0 0 28 0"/><rect x="24" y="70" width="52" height="18"/><rect x="38" y="81" width="24" height="7"/></g></svg>
   ${sl.map(([k,x,y],i)=>{const nm=Qr.s[i]||[];const hot=pick&&pick.q===qi&&pick.i===i;return `<button class="slot ${nm.length?'':'empty'} ${nm.length>1?'split':''} ${hot?'hot':''}" style="left:${x}%;top:${y}%" data-a="pick" data-q="${qi}" data-i="${i}" aria-label="${qi+1}Q ${k} ${esc(nm.join(', ')||'비어 있음')}"><small>${k}${nm.length===1&&P(nm[0])?.num?' · '+esc(P(nm[0]).num):''}</small>${nm.length?nm.map(n=>`<span>${esc(n)}</span>`).join(''):'<span>+</span>'}</button>`}).join('')}</div>
   <p class="bench">벤치 ${bench.length?esc(bench.join(', ')):'없음'}</p></div>`};
- const ph=PH.matches,qseg=()=>`<div class="segs2 qseg">${[['','한눈에'],['0','1Q'],['1','2Q'],['2','3Q'],['3','4Q']].map(([v,l])=>`<button class="${v===(sqQ===null?'':String(sqQ))?'on':''}" data-a="qz" data-v="${v}">${l}</button>`).join('')}</div>`;
+ const ph=PH.matches,qseg=()=>`<div class="segs2 qseg">${[['','전체'],['0','1Q'],['1','2Q'],['2','3Q'],['3','4Q']].map(([v,l])=>`<button class="${v===(sqQ===null?'':String(sqQ))?'on':''}" data-a="qz" data-v="${v}">${l}</button>`).join('')}</div>`;
  // 폰: 4쿼터를 한 화면에 작게, 누르면 그 쿼터만 크게
- const sn=shortName(),boards=()=>!ph?`<div class="sqgrid">${D.lineup.map(board).join('')}</div>`:sqQ!==null?`<div class="sqgrid" data-swipe="sq">${board(D.lineup[sqQ],sqQ)}</div>`:`<div class="q4">${D.lineup.map((Qr,qi)=>{const du=(DUTY&&D.duties[qi])||{};return `<div class="q4b" role="button" tabindex="0" data-a="qz" data-v="${qi}" aria-label="${qi+1}쿼터 크게 보기">${miniBoard(Qr,qi)}<p>벤치 ${esc(att.filter(n=>n!==D.gk&&!Qr.s.flat().includes(n)).map(sn).join(', ')||'없음')}</p>${du.cam||du.ref?`<p>${[du.cam&&'촬영 '+sn(du.cam),du.ref&&'레프리 '+sn(du.ref)].filter(Boolean).map(esc).join(' · ')}</p>`:''}</div>`}).join('')}</div>`;
- const prevBox=()=>{const lm=sortedM().filter(m=>m.lineup&&m.date<=D.date).reverse();if(!lm.length)return'';const pm=lm.find(m=>m.id===prevPick)||lm.find(m=>m.date<D.date)||lm[0];
-   return `<details class="box prevbox" id="prevbox" ${prevOpen?'open':''}><summary>지난 스쿼드 보기 · ${esc(fd(pm.date))} vs ${esc(pm.opp||'')}</summary>
-   ${lm.length>1?`<select data-v="prevSel" aria-label="볼 경기 고르기">${lm.map(m=>`<option value="${esc(m.id)}" ${m===pm?'selected':''}>${esc(fd(m.date))} vs ${esc(m.opp||'')}</option>`).join('')}</select>`:''}
-   <div class="minis">${pm.lineup.map(miniBoard).join('')}</div><p class="mute small" style="margin:8px 0 0">출전 쿼터: ${esc(qTotals(pm.lineup))}</p></details>`};
+ const sn=shortName([...att,...D.lineup.flatMap(q=>q.s.flat())]),boards=()=>!ph?`<div class="sqgrid">${D.lineup.map(board).join('')}</div>`:sqQ!==null?`<div class="sqgrid" data-swipe="sq">${board(D.lineup[sqQ],sqQ)}</div>`:`<div class="q4">${D.lineup.map((Qr,qi)=>{const du=(DUTY&&D.duties[qi])||{};return `<div class="q4b" role="button" tabindex="0" data-a="qz" data-v="${qi}" aria-label="${qi+1}쿼터 크게 보기">${miniBoard(Qr,qi,D.lineup,sn)}<p>벤치 ${esc(att.filter(n=>n!==D.gk&&!Qr.s.flat().includes(n)).map(sn).join(', ')||'없음')}</p>${du.cam||du.ref?`<p>${[du.cam&&'촬영 '+sn(du.cam),du.ref&&'레프리 '+sn(du.ref)].filter(Boolean).map(esc).join(' · ')}</p>`:''}</div>`}).join('')}</div>`;
  const qTable=()=>`<div class="sec"><h3>쿼터별 출전</h3><div class="scroll"><table class="qt"><thead><tr><th>이름</th><th class="num">지난 경기</th><th class="num">목표</th><th class="q">1Q</th><th class="q">2Q</th><th class="q">3Q</th><th class="q">4Q</th><th class="num">합계</th></tr></thead><tbody>
   ${sortN.map(n=>{const a=q[n]||[0,0,0,0],t=sum(a),tg=n===D.gk?4:D.quota?.[n];const pv=prev.q[n];const pri=pv!=null&&pv<3;const bad=n!==D.gk&&((isMerc(n)&&t<2.5)||(pri&&t<3)||t===0);
    return `<tr><td>${esc(n)}${n===D.gk?'<span class="tag">GK</span>':''}${isMerc(n)?'<span class="tag m">용병</span>':''}${pri?'<span class="tag">우선</span>':''}</td><td class="num">${pv!=null?fq(pv):'-'}</td><td class="num">${tg!=null?fq(tg):'-'}</td>${a.map(v=>`<td class="q">${v?fq(v):'<span class="mute">·</span>'}</td>`).join('')}<td class="num ${bad?'bad':''}"><b>${fq(t)}</b></td></tr>`}).join('')}
@@ -1112,39 +1120,36 @@ function vSquad(){
   <p class="mute small edit-only">자동 배치 규칙: 10자리 × 4쿼터 = 40자리를 나눠요. 참석자 이름을 눌러 쿼터마다 '꼭 뜀'·'쉼'을 정한 사람은 그걸 먼저 지키고(예: 늦게 오면 1Q 쉼), 남는 자리를 아래처럼 나눠요. 용병은 정한 최소 쿼터만큼만 주고 남는 시간은 회원에게 먼저 줘요(지난 경기 3쿼터 미만 → 시즌 평균 출전이 적은 순). 회원이 모두 4쿼터를 채우면 그때 용병에게 더 주고, 사람이 많아 최소를 못 채우면 모두 똑같이 나누되 용병이 회원보다 많이 뛰지 않게 해요. '반쿼터 없이'를 켜면 모두 2·3·4쿼터처럼 딱 나눠떨어지게 주고(용병 최소 2.5는 3으로), 끄면 반쿼터는 두 명이 한 자리를 나눠 뛰고, 반쿼터 짝은 가급적 1쿼터를 빼고 2~4쿼터에 넣어요. 포지션은 등록한 1~5순위 포지션을 순서대로 우선해서 맞추고(미등록이면 지난 스쿼드 기록), 여러 조합 중 포지션이 가장 잘 맞는 걸 골라요. 자리를 누르면 직접 바꿀 수 있어요.</p></div>`;
  // 일반회원: 스쿼드를 맨 위에, 경기 정보와 이미지·텍스트 버튼은 맨 아래에
  if(!canEdit){const none=D.lineup.every(Qr=>Qr.s.every(x=>!x.length)),when=fd(D.date)+(D.time?' '+D.time:''),sub=[D.venue,D.opp&&'vs '+D.opp,D.kit].filter(Boolean);
-  return `<section class="band">
+  return `<section class="band sqg">
   <div class="row sp sqh"><h2>스쿼드</h2>${ph&&!none?qseg():''}</div>
   <p class="sqi"><b>${esc(when)}</b>${sub.map(x=>` · ${esc(x)}`).join('')}</p>
+  ${att.length?`<p class="sqa"><b>참석 ${att.length}명</b> ${att.map(n=>esc(sn(n))).join(', ')}</p>`:''}
   ${none?'<p class="mute" style="margin:22px 0">아직 스쿼드가 나오지 않았어요.</p>':boards()+qTable()}
-  ${prevBox()}
   <div class="sec"><h3>경기 정보</h3><dl class="ga">${[['일시',when],['구장',D.venue],['상대',D.opp],['유니폼',D.kit],['골키퍼',D.gk],['물 담당',DUTY&&D.water]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>${none?'':'<div class="tools sqv"><button class="btn" data-a="img">이미지 만들기</button><button class="btn" data-a="kakao">카톡 텍스트 복사</button></div>'}</div>
  </section>`}
- return `<section class="band">
+ return `<section class="band sqs">
   <div class="row sp"><h2>스쿼드</h2><span class="mute small edit-only">${prev.m?`지난 경기 기준: ${esc(fd(prev.m.date))} vs ${esc(prev.m.opp)}`:''}</span></div>
-  <div class="fields" style="margin-top:12px">
-   <label class="wide">날짜<input type="date" data-f="d_date" ${dis} value="${esc(D.date)}"></label>
+  <div class="fields sqf ${DUTY?'f7':''}">
+   <label>날짜<input type="date" data-f="d_date" ${dis} value="${esc(D.date)}"></label>
    <label>시간<input data-f="d_time" ${dis} value="${esc(D.time)}" placeholder="18-20"></label>
    <label>구장<input data-f="d_venue" ${dis} list="sq_v" value="${esc(D.venue)}" placeholder="구장"></label>
    <label>상대<input data-f="d_opp" ${dis} list="sq_o" value="${esc(D.opp)}" placeholder="상대팀"></label>
    <label>유니폼<input data-f="d_kit" ${dis} value="${esc(D.kit)}"></label>
-   <label${DUTY?'':' class="wide"'}>골키퍼 (고정)<select data-f="d_gk" ${dis}><option value="">없음 / 직접 배치</option>${[...new Set([...att,...S.players.filter(p=>p.pos==='GK').map(p=>p.name)])].map(n=>`<option ${n===D.gk?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
-   ${DUTY?`<label>물 담당<select data-f="d_water" ${dis}><option value="">정하지 않음</option>${[...new Set([...att,...(D.water?[D.water]:[])])].map(n=>`<option ${n===D.water?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
+   <label>골키퍼<select data-f="d_gk" ${dis}><option value="">없음</option>${[...new Set([...att,...S.players.filter(p=>p.pos==='GK').map(p=>p.name)])].map(n=>`<option ${n===D.gk?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+   ${DUTY?`<label>물 담당<select data-f="d_water" ${dis}><option value="">없음</option>${[...new Set([...att,...(D.water?[D.water]:[])])].map(n=>`<option ${n===D.water?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`:''}
   </div>
   <datalist id="sq_v">${venues().map(v=>`<option value="${esc(v)}">`).join('')}</datalist><datalist id="sq_o">${opps().map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
-  <div class="edit-only" style="margin-top:14px"><b>참석 ${att.length}명</b> <span class="mute small">(회원 ${att.length-D.mercs.length} · 용병 ${D.mercs.length})${D.sample?' · 예시로 11/7 참석자를 넣어 뒀어요':''}</span>
-   <div class="atl">${att.map(n=>`<span class="pp ${isMerc(n)?'m':''}">${canEdit?`<button class="pname" data-a="ruleP" data-n="${esc(n)}" aria-label="${esc(n)} 뛸 쿼터 정하기">${esc(n)}</button>`:esc(n)}${ruleBadge(n)}${isMerc(n)?` <small class="mute">용병</small>${canEdit?`<button class="ppos ${posShort(P(n))?'':'no'}" data-a="editP" data-n="${esc(n)}" data-sq="1" aria-label="${esc(n)} 포지션 고르기">${esc(posShort(P(n))||'포지션')}</button>`:(posShort(P(n))?` <small class="mute">${esc(posShort(P(n)))}</small>`:'')}`:''}<button class="edit-only" data-a="rmAtt" data-n="${esc(n)}" aria-label="${esc(n)} 빼기">×</button></span>`).join('')}</div>
-   <div class="row edit-only fill" style="margin-top:8px">
+  <div class="atb"><div class="ath"><b>참석 ${att.length}명</b>${D.mercs.length?`<span class="mute small">용병 ${D.mercs.length}</span>`:''}${D.sample?'<span class="mute small">예시로 11/7 참석자를 넣어 뒀어요</span>':''}<span class="sps"></span>
     <select data-f="addAtt" class="addb"><option value="">회원 추가</option>${memNot.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select>
-    <select data-f="addMerc" class="addb"><option value="">용병 추가</option>${mercAll.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select>
-    <span class="row nmrc" style="flex-wrap:nowrap"><input id="newMerc" placeholder="새 용병 이름" style="width:150px"><button class="btn" data-a="newMerc">추가</button></span>
-   </div></div>
-  <div class="qopt edit-only"><span>용병 최소</span><span class="segs2">${[2,2.5,3].map(v=>{const eff=D.whole&&D.mercMin===2.5?3:D.mercMin;return `<button class="${v===eff?'on':''}" data-a="mercMin" data-v="${v}" ${D.whole&&v===2.5?'disabled title="반쿼터 없이에서는 쓸 수 없어요"':''}>${v}쿼터</button>`}).join('')}</span>
-   <label class="qsw"><input type="checkbox" data-f="d_whole" ${D.whole?'checked':''}> 반쿼터 없이 (2·3·4쿼터로만)</label></div>
-  <div class="tools sqt"><button class="btn pri edit-only" data-a="auto">자동 배치</button><button class="btn edit-only" data-a="shuffle">다시 섞기</button><button class="btn edit-only" data-a="undo" ${undo.length?'':'disabled'}>되돌리기</button><button class="btn edit-only" data-a="clearL">비우기</button>${DUTY?'<button class="btn edit-only" data-a="dutyFill">촬영·레프리 채우기</button>':''}<button class="btn" data-a="img">이미지 만들기</button><button class="btn" data-a="kakao">카톡 텍스트 복사</button><button class="btn edit-only" data-a="toMatch">경기 기록에 저장</button></div>
-  ${!canEdit?'':w.length?`<div class="warn"><b>확인할 것 ${w.length}개</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p class="ok">규칙 위반 없음 — 모든 쿼터가 채워졌어요.</p>'}
-  ${ph?`<div class="qbar">${qseg()}</div>`:''}
+    <select data-f="addMerc" class="addb"><option value="">용병 추가</option>${ph?'<option value="__new">+ 새 이름 입력</option>':''}${mercAll.map(p=>`<option>${esc(p.name)}</option>`).join('')}</select>
+    ${ph?'':'<span class="row nmrc" style="flex-wrap:nowrap"><input id="newMerc" placeholder="새 용병 이름"><button class="btn" data-a="newMerc">추가</button></span>'}</div>
+   <div class="atl">${att.map(n=>{const nm=ph?sn(n):n,m=isMerc(n);return `<span class="pp ${m?'m':''} ${nm.length>2?'w':''}"><button class="pname" data-a="ruleP" data-n="${esc(n)}" aria-label="${esc(n)} 뛸 쿼터 정하기">${esc(nm)}</button>${ruleBadge(n)}${m?` <small class="mute pcx">용병</small><button class="ppos ${posShort(P(n))?'':'no'}" data-a="editP" data-n="${esc(n)}" data-sq="1" aria-label="${esc(n)} 포지션 고르기">${esc(posShort(P(n))||'포지션')}</button>`:''}<button data-a="rmAtt" data-n="${esc(n)}" aria-label="${esc(n)} 빼기">×</button></span>`}).join('')}</div></div>
+  <div class="qopt edit-only"><span>용병 최소<span class="phx"> 쿼터</span></span><span class="segs2">${[2,2.5,3].map(v=>{const eff=D.whole&&D.mercMin===2.5?3:D.mercMin;return `<button class="${v===eff?'on':''}" data-a="mercMin" data-v="${v}" ${D.whole&&v===2.5?'disabled title="반쿼터 없이에서는 쓸 수 없어요"':''}>${v}<span class="pcx">쿼터</span></button>`}).join('')}</span>
+   <label class="qsw"><input type="checkbox" data-f="d_whole" ${D.whole?'checked':''}> 반쿼터 없이<span class="pcx"> (2·3·4쿼터로만)</span></label></div>
+  <div class="tools sqt"><button class="btn pri edit-only" data-a="auto">자동 배치</button><button class="btn edit-only" data-a="shuffle">다시 섞기</button><button class="btn edit-only" data-a="undo" ${undo.length?'':'disabled'}>되돌리기</button><button class="btn edit-only" data-a="clearL">비우기</button>${DUTY?'<button class="btn edit-only" data-a="dutyFill">촬영·레프리<span class="pcx"> 채우기</span></button>':''}<button class="btn" data-a="img">이미지<span class="pcx"> 만들기</span></button><button class="btn" data-a="kakao">카톡 <span class="pcx">텍스트 </span>복사</button><button class="btn edit-only" data-a="toMatch">경기 기록에 저장</button></div>
+  ${ph?'':w.length?`<div class="warn"><b>확인할 것 ${w.length}개</b><ul>${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'<p class="ok">규칙 위반 없음 — 모든 쿼터가 채워졌어요.</p>'}
+  ${ph?`<div class="qbar">${qseg()}${w.length?`<button class="wbtn" data-a="warnSh">확인 ${w.length}</button>`:''}</div>`:''}
   ${boards()}
-  ${prevBox()}
   ${qTable()}
  </section>`;
 }
@@ -1653,16 +1658,14 @@ function vPlayers(){
  rows.sort((a,b)=>{const va=a[sortK],vb=b[sortK];return(typeof va==='string'?va.localeCompare(vb):va-vb)*sortDir||a.name.localeCompare(b.name)});
  plOrder=rows.map(r=>r.name);const hasNum=S.players.some(p=>p.num);
  const H=(k,l,n)=>`<th class="${n?'num ':''}${k}" data-a="sort" data-k="${k}">${l}${sortK===k?(sortDir<0?' ↓':' ↑'):''}</th>`;
- // [폰에서 나올 화면(0 첫 화면, 1 밀었을 때, n 고정), 정렬 키, 제목, 숫자 칸, 내용, 폰에서의 폭 비율]
- const ph=PH.matches,cols=[...(hasNum?[['n','numS','#',1,r=>esc(r.num),26]]:[]),['n','name','이름',0,r=>`<b>${esc(r.name)}</b>${bornT(r)}`,EXTRA?80:62],['0','type','구분',0,r=>typeKo(r),46],['0','pos','포지션',0,r=>r.pt?esc(r.pt):r.hist?`<span class="mute">${esc(r.hist)} (기록)</span>`:'<span class="mute">-</span>',112],
-  ['0','O','출석',1,r=>r.type==='merc'?'-':`${r.O}/${r.O+r.X}`,42],['0','rate','출석률',1,r=>r.rate<0||r.type==='merc'?'-':Math.round(r.rate*100)+'%',48],['1','apps','경기',1,r=>r.apps||'-',38],['1','q','쿼터',1,r=>r.q?fq(r.q):'-',42],['1','per','경기당',1,r=>r.lapps?r.per.toFixed(1):'-',48],
-  ['1','goals','골',1,r=>r.goals||'-',34],['1','ast','어시',1,r=>r.ast||'-',38],...(EXTRA?[['1','ap','공격P',1,r=>r.ap||'-',48]]:[])];
- // 폰: 이름은 고정, 나머지는 두 화면으로 나눠 각각 폭에 딱 맞춤
- const W=bandNow=bandW(),n1=hasNum?26:0,nw=n1+(EXTRA?80:62),sumW=k=>sum(cols.filter(c=>c[0]===k).map(c=>c[5])),cwOf=c=>c[0]==='n'?c[5]:Math.round(c[5]*(W-nw)/sumW(c[0])*100)/100,tw=nw+(W-nw)*2,sn=[nw,nw+(W-nw)];
+ // [정렬 키, 제목, 숫자 칸, 내용]
+ const ph=PH.matches,cols=[...(hasNum?[['numS','#',1,r=>esc(r.num)]]:[]),['name','이름',0,r=>`<b>${esc(r.name)}</b>${bornT(r)}`],['type','구분',0,r=>typeKo(r)],['pos','포지션',0,r=>r.pt?esc(r.pt):r.hist?`<span class="mute">${esc(r.hist)} (기록)</span>`:'<span class="mute">-</span>'],
+  ['O','출석',1,r=>r.type==='merc'?'-':`${r.O}/${r.O+r.X}`],['rate','출석률',1,r=>r.rate<0||r.type==='merc'?'-':Math.round(r.rate*100)+'%'],['apps','경기',1,r=>r.apps||'-'],['q','쿼터',1,r=>r.q?fq(r.q):'-'],['per','경기당',1,r=>r.lapps?r.per.toFixed(1):'-'],
+  ['goals','골',1,r=>r.goals||'-'],['ast','어시',1,r=>r.ast||'-'],...(EXTRA?[['ap','공격P',1,r=>r.ap||'-']]:[])];bandNow=bandW();
  return `<section class="band">
   <div class="row sp"><h2>선수 기록</h2><div class="segs2 full">${[['all','전체'],['member','회원'],...(STAFF().size?[['staff','운영진']]:[]),['merc','용병']].map(([k,l])=>`<button class="${pFilter===k?'on':''}" data-a="pf" data-k="${k}">${l}</button>`).join('')}</div></div>
-  ${ph?`<div class="hsb"><i></i></div><div class="hs" data-k="pl" style="--nw:${nw}px">${snaps(sn)}<table class="pl" style="width:${tw}px;--n1:${n1}px"><colgroup>${cols.map(c=>`<col style="width:${cwOf(c)}px">`).join('')}</colgroup>`:'<div class="scroll"><table>'}<thead><tr>${cols.map(c=>H(c[1],c[2],c[3])).join('')}</tr></thead><tbody>
-  ${rows.map(r=>`<tr class="click" data-a="viewP" data-n="${esc(r.name)}">${cols.map(c=>`<td class="${c[3]?'num ':''}${c[1]}">${c[4](r)}</td>`).join('')}</tr>`).join('')}
+  ${ph?'<div class="hsb"><i></i></div><div class="hs fr" data-k="pl"><table class="pl">':'<div class="scroll"><table>'}<thead><tr>${cols.map(c=>H(c[0],c[1],c[2])).join('')}</tr></thead><tbody>
+  ${rows.map(r=>`<tr class="click" data-a="viewP" data-n="${esc(r.name)}">${cols.map(c=>`<td class="${c[2]?'num ':''}${c[0]}">${c[3](r)}</td>`).join('')}</tr>`).join('')}
   </tbody></table></div>
   <p class="mute small foot edit-only">출석은 출석표, 쿼터·포지션은 스쿼드 기록, 골·어시는 경기 기록에서 자동으로 모아요. 이름을 누르면 경기별 기록이 나오고, 운영진은 거기서 등번호·포지션(1~5순위)·메모를 고칠 수 있어요. 포지션을 등록하지 않은 선수는 지난 스쿼드 기록으로 추정해서 자동 배치에 써요.${SINCE()?` 경기·쿼터·출석은 ${esc(fd(SINCE()))}부터 세고, 골·어시는 전체 기록이에요.`:''}</p>
  </section>`;
@@ -1851,7 +1854,8 @@ const A={
  qz:t=>{sqQ=t.dataset.v===''?null:+t.dataset.v;render();const b=$('.qseg');if(b&&b.getBoundingClientRect().top<0)b.scrollIntoView()},
  addMem:()=>{const n=$('#a_name').value.trim();if(!n)return;if(P(n)){toast('이미 있는 이름이에요');return}S.players.push({name:n,type:'member',pos:'',memo:''});commit()},
  rmAtt:t=>{const n=t.dataset.n,D=S.draft;if(D.mercs.includes(n))D.mercs=D.mercs.filter(x=>x!==n);else{ensureDate(D.date)[n]='X'}D.sample=false;commit()},
- newMerc:()=>{const n=$('#newMerc').value.trim();if(!n)return;const isNew=!P(n);if(isNew)S.players.push({name:n,type:'merc',pos:'',subs:[],memo:''});else if(!isMerc(n)){ensureDate(S.draft.date)[n]='O';commit();return}if(!S.draft.mercs.includes(n))S.draft.mercs.push(n);S.draft.sample=false;commit();if(isNew)A.editP({dataset:{n,sq:'1'}})},
+ warnSh:()=>{const w=squadWarn();openSheet(`<h3>확인할 것 ${w.length}개</h3><ul class="wul">${w.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row" style="margin-top:14px"><button class="btn" data-a="close">닫기</button></div>`,false,true)},
+ newMerc:()=>{const n=$('#newMerc').value.trim();if(!n)return;closeSheet();const isNew=!P(n);if(isNew)S.players.push({name:n,type:'merc',pos:'',subs:[],memo:''});else if(!isMerc(n)){ensureDate(S.draft.date)[n]='O';commit();return}if(!S.draft.mercs.includes(n))S.draft.mercs.push(n);S.draft.sample=false;commit();if(isNew)A.editP({dataset:{n,sq:'1'}})},
  ruleP:t=>ruleSheet(t.dataset.n),
  ruleQ:t=>{const n=t.dataset.n,v=+t.dataset.v,R=S.draft.rules||(S.draft.rules={}),r=ruleOf(n)||{i:[],o:[]},I=new Set(r.i),O=new Set(r.o);
   if(I.has(v)){I.delete(v);O.add(v)}else if(O.has(v))O.delete(v);else I.add(v);
@@ -2248,13 +2252,14 @@ document.addEventListener('click',e=>{const svg=e.target.closest&&e.target.close
 const EDIT_ACTS=new Set('addS schP schGo toMatch toMatchGo ruleP ruleQ ruleClr editM delM delY saveM editT saveT cyc setAtt syncAll skipM ackI ackAll unackAll addMem rmAtt newMerc auto shuffle undo clearL dutyFill mercMin pick choose clearSlot addHalf toMatch editP saveP delP delPY posTog imp patchY loadL rDel'.split(' '));
 const roMsg=()=>toast(API&&REV==null?'시트에서 불러온 뒤에 고칠 수 있어요':'보기 전용이에요 — 운영진 코드를 넣으면 고칠 수 있어요');
 document.addEventListener('click',e=>{if(!e.target.closest('#cm,[data-a=cyc]'))closeMenu();const t=e.target.closest('[data-a]');if(!t||t.tagName==='INPUT')return;if(!canEdit&&EDIT_ACTS.has(t.dataset.a)){e.preventDefault();return roMsg()}const f=A[t.dataset.a];if(f){e.preventDefault();f(t,e)}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='hideIn'){A.hideIn(t);return}if(t.dataset.a==='showAck'){showAck=t.checked;render();return}if(t.dataset.v==='prevSel'){prevPick=t.value;render();return}const f=t.dataset.f;if(!f)return;if(!canEdit){roMsg();render();return}if(f==='since'){S.draft.since=t.value||'';commit();return}const D=S.draft;
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='hideIn'){A.hideIn(t);return}if(t.dataset.a==='showAck'){showAck=t.checked;render();return}const f=t.dataset.f;if(!f)return;if(!canEdit){roMsg();render();return}if(f==='since'){S.draft.since=t.value||'';commit();return}const D=S.draft;
  if(f==='form'){snap();const qi=+t.dataset.q,old=D.lineup[qi],nf=t.value,keys=FORM[nf].slots.map(x=>x[0]),ns=keys.map(()=>[]),left=[];
   old.s.forEach((x,i)=>{if(!x.length)return;const k=FORM[old.f].slots[i][0],j=keys.indexOf(k);if(j>=0&&!ns[j].length)ns[j]=x;else left.push([k,x])});
   const sc=(a,b)=>{const A=SLOTPOS[a],B=SLOTPOS[b];return (A[0]===B[0]?3:A[1].includes(B[0])||B[1].includes(A[0])?2:GROUP[a]===GROUP[b]?1:0)+(/^[LR]/.test(a)&&a[0]===b[0]?.5:0)};
   left.forEach(([k,x])=>{let bj=-1,bs=-1;keys.forEach((kk,j)=>{if(ns[j].length||(kk==='GK')!==(k==='GK'))return;const v=sc(k,kk);if(v>bs){bs=v;bj=j}});if(bj>=0)ns[bj]=x});
   D.recentForms=[nf,...recentForms().filter(x=>x!==nf)].slice(0,8);D.lineup[qi]={f:nf,s:ns};commit();return}
  if(f==='addAtt'&&t.value){ensureDate(D.date)[t.value]='O';D.sample=false;commit();return}
+ if(f==='addMerc'&&t.value==='__new'){t.value='';openSheet('<h3>새 용병</h3><input id="newMerc" placeholder="이름" aria-label="새 용병 이름"><div class="row" style="margin-top:12px"><button class="btn pri" data-a="newMerc">추가</button><button class="btn ghost" data-a="close">닫기</button></div>');return}
  if(f==='addMerc'&&t.value){if(!D.mercs.includes(t.value))D.mercs.push(t.value);D.sample=false;commit();return}
  if(f==='duty'){D.duties[+t.dataset.q][t.dataset.k]=t.value;commit();return}
  if(f==='d_whole'){D.whole=t.checked;commit();toast('자동 배치를 다시 누르면 적용돼요');return}
