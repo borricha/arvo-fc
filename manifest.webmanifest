@@ -1,7 +1,7 @@
 {
  "name": "ARVO FC",
  "short_name": "ARVO FC",
- "id": "./",
+ "id": "/arvo-fc/",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
