@@ -6,7 +6,13 @@
 <script>if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.querySelector("meta[name=viewport]").content+=", maximum-scale=1"</script>
 
 <link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ARVO FC">
+<script>/* 홈 화면에서 앱처럼 열었을 때만: 화면 끝까지 쓰고 노치·홈 막대 자리를 비움 */if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){document.documentElement.classList.add('app');document.querySelector('meta[name=viewport]').content+=', viewport-fit=cover'}</script>
 <title>ARVO FC 매니저</title>
 <meta property="og:title" content="ARVO FC 매니저">
 <meta property="og:image" content="https://borricha.github.io/arvo-fc/logo.png">
@@ -45,7 +51,7 @@ a.btn{text-decoration:none;color:inherit}.btn:hover{border-color:var(--ink)}.btn
 @media (pointer:coarse){input,select,textarea{font-size:16px}}:where(html.pv) :is(input,select,textarea){font-size:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="config.js?v=6bd0f0bb44"></script>
+<script src="config.js?v=6e4dd2d5d6"></script>
 <script>(function(){var C=window.FC_CONFIG||{},id=C.id||'fc-korea';try{var t=localStorage.getItem(id+'-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
 var th=C.theme;if(!th)return;var v=function(o){o=o||{};return(o.accent?'--red:'+o.accent+';':'')+(o.head?'--head:'+o.head+';':'')+(o.pitch?'--pitch:'+o.pitch+';':'')+(o.bar?'--bar:'+o.bar+';':'')};
 document.write('<style id="teamTheme">:root{'+v(th.light)+'}:root[data-theme=dark]{'+v(th.dark)+'}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){'+v(th.dark)+'}}</style>')})()</script>
@@ -351,6 +357,10 @@ td.name,td.type,td.pos{white-space:nowrap}
 .mbar{display:flex;align-items:center;gap:10px}.mbar small{font-size:11px;font-weight:500;opacity:.7}.mbar .btn{background:var(--bg)}
 .mph{box-sizing:content-box;flex:none;border:10px solid #0b0d10;border-radius:40px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px #3a4048,0 24px 70px rgba(0,0,0,.5)}.mph iframe{display:block;width:100%;height:100%;border:0}
 html.pv{scrollbar-width:none}html.pv::-webkit-scrollbar{display:none}
+/* ---- 앱처럼 열었을 때 ---- */
+.app .top{padding-top:env(safe-area-inset-top)}.app body{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.app body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--head);z-index:44}
+.app .toast{bottom:calc(24px + env(safe-area-inset-bottom))}@media(max-width:600px){.app .sheet{padding-bottom:calc(20px + env(safe-area-inset-bottom));max-height:calc(94vh - env(safe-area-inset-top))}}
 /* ---- 정렬 맞춤 ---- */
 /* 선택 칸: 브라우저마다 다른 기본 모양 대신 입력 칸과 글자 시작 위치를 맞춤 */
 select{appearance:none;-webkit-appearance:none;padding-inline-end:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23818a94' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.7 6 7.7 9 4.7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:12px}
@@ -800,7 +810,7 @@ let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads
  * 브라우저(특히 카톡 안 브라우저)가 예전 화면을 들고 있으면 새로고침해도 업데이트가 안 보임.
  * version.txt는 항상 서버에서 새로 받아 지금 화면의 버전과 비교하고, 다르면 주소에 ?v=새버전을 붙여 새로 받음.
  * VER·version.txt는 올릴 때 stamp.py가 채움. */
-const VER='6bd0f0bb44';let VERNEW='',verAt=0;
+const VER='6e4dd2d5d6';let VERNEW='',verAt=0;
 const verQ=()=>new URLSearchParams(location.search).get('v')||'';
 function goVer(v){const u=new URL(location.href);u.searchParams.set('v',v);if(verQ()===v)u.searchParams.set('t',Date.now());location.replace(u.href)}
 // 막 열린 참이면 바로 넘어가도 됨. 다만 저장 중이거나 이미 뭔가 입력하고 있으면 띠로만 알림
@@ -819,7 +829,10 @@ async function checkVer(btn,first){
  $('#verbar').hidden=false;return false}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 function dlFallback(name,data){try{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){toast('이 화면에서는 저장할 수 없어요')}}
-async function saveFile(name,data){if(DL){try{await DL.save({filename:name,data});toast('저장했어요')}catch(e){toast(e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요')}}else dlFallback(name,data)}
+async function saveFile(name,data){
+ // 아이폰에서 앱처럼 연 화면은 내려받기가 막혀 있어서 공유 창으로 (이미지 저장·카톡 보내기)
+ if(navigator.standalone&&data instanceof Blob)try{const f=new File([data],name,{type:data.type});if(navigator.canShare({files:[f]}))return void await navigator.share({files:[f]})}catch(e){if(e&&e.name==='AbortError')return}
+ if(DL){try{await DL.save({filename:name,data});toast('저장했어요')}catch(e){toast(e&&e.code==='declined'?'저장을 취소했어요':'이 화면에서는 저장할 수 없어요')}}else dlFallback(name,data)}
 function copyText(t){const done=()=>toast('복사했어요 — 카톡에 붙여넣기 하면 돼요');try{navigator.clipboard.writeText(t).then(done).catch(()=>showText(t))}catch(e){showText(t)}}
 function showText(t){openSheet(`<h3>텍스트</h3><p class="mute small">자동 복사가 막혀 있어요. 아래를 길게 눌러 복사해 주세요.</p><textarea rows="14" readonly>${esc(t)}</textarea><div class="row" style="margin-top:12px"><button class="btn" data-a="close">닫기</button></div>`)}
 function openSheet(h,wide,nofocus){const s=$('#sheet');s.className='sheet'+(wide?' wide':'');s.innerHTML=h;$('#ov').hidden=false;s.scrollTop=0;const f=!nofocus&&s.querySelector('input,select,textarea,button');if(f)f.focus()}
@@ -2306,7 +2319,7 @@ function isDark(){const t=document.documentElement.dataset.theme;return t?t==='d
 function applyTheme(){const t=lsGet(THK);if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;const dark=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,b=$('#themeBtn');if(b)b.textContent=dark?'라이트 모드':'나이트 모드'}
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)}catch(e){}
 $('#tname').textContent=TEAM.name;document.title=TEAM.title||TEAM.name+' 매니저';
-if(CFG.logo){const lg=$('#tlogo');lg.src=CFG.logo;lg.hidden=false;document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]').forEach(l=>{l.removeAttribute('type');l.removeAttribute('sizes');l.href=CFG.icon||CFG.logo})}
+if(CFG.logo){const lg=$('#tlogo');lg.src=CFG.logo;lg.hidden=false;document.querySelectorAll('link[rel~=icon]').forEach(l=>{l.removeAttribute('type');l.removeAttribute('sizes');l.href=CFG.icon||CFG.logo})}
 applyTheme();render();showSt();checkVer(false,true);if(API){if(ASK&&!KEY&&!lsGet(GUESTK))welcomeSheet();load()}
 }
 </script>
